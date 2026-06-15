@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jaylon Garza — Implementation Consultant</title>
+<meta name="description" content="Jaylon Garza — implementation consultant specializing in data and pricing systems. SQL, automated pipelines, and analytics that deliver measurable results." />
+<meta name="author" content="Jaylon Garza" />
+<meta name="theme-color" content="#1E3A2C" />
+<!-- Update this base URL if you deploy somewhere other than jaylongarza.netlify.app -->
+<link rel="canonical" href="https://jaylongarza.netlify.app/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A2C'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F2EEE3' text-anchor='middle'%3EJG%3C/text%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jaylongarza.netlify.app/" />
+<meta property="og:title" content="Jaylon Garza — Implementation Consultant" />
+<meta property="og:description" content="Implementation consultant specializing in data and pricing systems. SQL, automated pipelines, and analytics that deliver measurable results." />
+<meta property="og:image" content="https://jaylongarza.netlify.app/og.png" />
+<meta property="og:image:width" content="2400" />
+<meta property="og:image:height" content="1260" />
+<meta property="og:image:alt" content="Jaylon Garza — Implementation Consultant, data & pricing systems" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Jaylon Garza — Implementation Consultant" />
+<meta name="twitter:description" content="Data & pricing systems consultant — SQL, pipelines, and analytics with measurable results." />
+<meta name="twitter:image" content="https://jaylongarza.netlify.app/og.png" />
+<meta name="twitter:image:alt" content="Jaylon Garza — Implementation Consultant, data & pricing systems" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#F2EEE3;
+    --bg-2:#EAE4D5;
+    --surface:#FBF8F0;
+    --forest:#1E3A2C;
+    --forest-2:#2C4F3B;
+    --moss:#5A7355;
+    --clay:#835730;
+    --ink:#262219;
+    --muted:#5F5A4D;
+    --line:#D9D2C1;
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+    --maxw:1080px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--forest);
+    display:inline-flex;align-items:center;gap:9px;
+  }
+  /* the 'label' idiom: a short clay tick before every eyebrow */
+  .eyebrow::before{content:"";width:18px;height:1px;background:var(--clay);flex:none}
+  /* section opener: eyebrow + a hairline that draws in on reveal */
+  .sec-ix{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+  .sec-rule{height:1px;background:var(--line);flex:1;max-width:160px;
+    transform:scaleX(1);transform-origin:0 50%;transition:transform .8s var(--ease)}
+  .js .reveal .sec-rule{transform:scaleX(0)}
+  .js .reveal.in .sec-rule{transform:scaleX(1)}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;color:var(--forest)}
+
+  /* visible keyboard focus on every interactive element */
+  a:focus-visible,button:focus-visible{outline:2px solid var(--forest);outline-offset:3px;border-radius:2px}
+  input:focus-visible,textarea:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+
+  /* skip link — hidden until focused, then pinned top-left */
+  .skip-link{
+    position:absolute;left:12px;top:-48px;z-index:100;
+    background:var(--forest);color:var(--bg);
+    font-family:var(--mono);font-size:.85rem;
+    padding:10px 16px;border-radius:3px;
+    transition:top .2s;
+  }
+  .skip-link:focus{top:12px}
+  main:focus{outline:none}
+
+  /* nav */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(242,238,227,.82);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navrow{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .mono-mark{font-family:var(--mono);font-weight:500;letter-spacing:.12em;font-size:.95rem;color:var(--forest)}
+  .navlinks{display:flex;gap:30px;font-size:.92rem;color:var(--muted)}
+  .navlinks a{position:relative;transition:color .2s}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1.5px;background:var(--clay);transition:width .25s}
+  .navlinks a:hover{color:var(--forest)}
+  .navlinks a:hover::after{width:100%}
+  .menu-btn{display:none;background:none;border:none;cursor:pointer;font-size:1.5rem;color:var(--forest);line-height:1;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:96px 0 84px;
+    background:radial-gradient(120% 90% at 88% -10%, var(--surface) 0%, rgba(251,248,240,0) 46%), var(--bg)}
+  .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    opacity:.04;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:160px 160px}
+  .contours{position:absolute;inset:0;z-index:0;opacity:.5;pointer-events:none;
+    -webkit-mask-image:linear-gradient(100deg,transparent 0%,transparent 30%,#000 70%);
+    mask-image:linear-gradient(100deg,transparent 0%,transparent 30%,#000 70%)}
+  .hero-inner{position:relative;z-index:1;max-width:760px}
+  .hero h1{font-size:clamp(2.9rem,7.5vw,5rem);font-weight:600;margin:18px 0 22px;letter-spacing:-.02em;
+    font-optical-sizing:auto;font-variation-settings:'opsz' 144;text-wrap:balance}
+  .hero .lede{font-size:clamp(1.15rem,2.6vw,1.5rem);color:var(--ink);max-width:600px;line-height:1.45;font-weight:400;
+    position:relative;padding-top:22px}
+  .hero .lede::before{content:"";position:absolute;top:0;left:0;width:48px;height:2px;background:var(--clay)}
+  .hero .meta{font-family:var(--mono);font-size:.82rem;color:var(--muted);margin-top:20px;letter-spacing:.02em;
+    border-top:1px solid var(--line);padding-top:18px;max-width:560px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:.95rem;font-weight:500;
+    padding:13px 24px;border-radius:2px;
+    transition:transform .15s,background .2s,color .2s,opacity .2s,box-shadow .2s,border-color .2s;
+    cursor:pointer;border:1.5px solid var(--forest);
+  }
+  .btn:active{transform:translateY(0) scale(.985)}
+  .btn .arr{transition:transform .2s var(--ease)}
+  .btn:hover .arr{transform:translateX(3px)}
+  .btn-solid{background:var(--forest);color:var(--bg);box-shadow:0 1px 2px rgba(30,58,44,.12)}
+  .btn-solid:hover{background:var(--forest-2);transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(30,58,44,.45)}
+  .btn-ghost{background:transparent;color:var(--forest-2);border-color:var(--line)}
+  .btn-ghost:hover{background:var(--forest);color:var(--bg);border-color:var(--forest);transform:translateY(-2px)}
+  .btn:disabled{opacity:.55;cursor:default;transform:none}
+
+  /* metrics */
+  .metrics{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .metrics-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .metric{padding:34px 24px;border-right:1px solid var(--line)}
+  .metric:last-child{border-right:none}
+  .metric .num{font-family:var(--mono);font-size:clamp(1.7rem,4vw,2.4rem);font-weight:500;color:var(--forest);line-height:1}
+  .metric .lbl{font-size:.86rem;color:var(--muted);margin-top:10px}
+  /* tabular figures keep data numerals from jittering (count-up, dates) */
+  .metric .num,.card .knum,.tl-date{font-variant-numeric:tabular-nums lining-nums}
+  .metrics-cap{margin:26px 0 2px}
+
+  /* sections */
+  section{padding:84px 0}
+  .sec-head{margin-bottom:42px;max-width:640px}
+  .sec-head h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-top:12px}
+
+  .about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:54px;align-items:start}
+  .about-grid p{margin-bottom:18px;color:var(--ink)}
+  .about-grid p:last-child{margin-bottom:0}
+  .about-aside{font-family:var(--mono);font-size:.82rem;color:var(--muted);line-height:2;border-top:1px solid var(--line);padding-top:18px}
+  .about-aside strong{color:var(--forest);font-weight:500;display:block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+
+  /* work cards */
+  #work{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .card{
+    position:relative;
+    background:var(--surface);border:1px solid var(--line);border-radius:4px;
+    padding:30px 30px 26px;transition:transform .2s,border-color .2s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--moss)}
+  /* evidence cards get a clay accent that draws across the top on hover (not the dashed CTA card) */
+  .card.evidence::before{content:"";position:absolute;top:0;left:0;height:2px;width:0;
+    background:var(--clay);transition:width .3s var(--ease)}
+  .card.evidence:hover::before{width:100%}
+  .card .knum{font-family:var(--mono);font-size:.75rem;color:var(--clay);letter-spacing:.1em}
+  .card h3{font-size:1.35rem;margin:10px 0 14px;color:var(--forest)}
+  .card .ctx{color:var(--muted);font-size:.96rem;margin-bottom:16px;flex:1}
+  .card .result{font-size:.98rem;margin-bottom:18px;color:var(--ink);font-weight:500;
+    padding-top:14px;border-top:1px solid var(--line)}
+  .card .result b{font-family:var(--mono);color:var(--clay);font-weight:500;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:3px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-family:var(--mono);font-size:.72rem;color:var(--forest);background:rgba(30,58,44,.07);padding:5px 11px;border-radius:2px}
+
+  /* timeline */
+  .timeline{position:relative;margin-left:6px}
+  .tl-item{position:relative;padding:0 0 38px 36px;border-left:1.5px solid var(--line)}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--forest)}
+  .tl-item.lead::before{background:var(--forest)}
+  .tl-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:baseline}
+  .tl-role{font-family:var(--serif);font-size:1.2rem;font-weight:500;color:var(--forest)}
+  .tl-date{font-family:var(--mono);font-size:.76rem;color:var(--muted);white-space:nowrap}
+  .tl-co{color:var(--ink);font-size:.96rem;margin-top:2px}
+  .tl-desc{color:var(--muted);font-size:.94rem;margin-top:8px}
+  .tl-clients{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .tl-clients span{font-size:.78rem;color:var(--muted);background:var(--bg-2);padding:4px 10px;border-radius:2px;border:1px solid var(--line)}
+
+  /* skills */
+  #skills{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 54px}
+  .skill-block strong{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);display:block;margin-bottom:14px}
+  .skill-block .pills{display:flex;flex-wrap:wrap;gap:9px}
+  .skill-block .pills span{font-size:.9rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:7px 14px;border-radius:2px}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start}
+  .contact-intro p{color:var(--ink);margin-bottom:24px}
+  .direct a{position:relative;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:.92rem;color:var(--forest);padding:12px 0;border-bottom:1px solid var(--line);transition:color .2s}
+  .direct a::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;
+    background:var(--clay);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .direct a:hover::after{transform:scaleX(1)}
+  .direct .gl{color:var(--clay);min-width:18px;display:inline-block;transition:transform .25s var(--ease),color .2s}
+  .direct a:hover .gl{transform:translateX(2px)}
+  form label{display:block;font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+  form input,form textarea{
+    width:100%;font-family:var(--sans);font-size:1rem;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:12px 14px;margin-bottom:20px;transition:border-color .2s;
+  }
+  form input:focus,form textarea:focus{border-color:var(--forest)}
+  form textarea{resize:vertical;min-height:120px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .form-status{font-size:.9rem;margin-top:14px;min-height:1.2em}
+  .form-status.ok{color:var(--forest)}
+  .form-status.err{color:#9A3D2D}
+
+  footer{padding:40px 0;border-top:1px solid var(--line);text-align:center}
+  footer .mono-mark{font-size:.85rem}
+  footer p{font-size:.82rem;color:var(--muted);margin-top:8px}
+
+  /* reveal — only hidden once JS confirms it can reveal them */
+  .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* grouped stagger: a reveal that is also a stagger container only triggers —
+     it does not fade as a block; its children rise in sequence instead */
+  .js .reveal[data-stagger]{opacity:1;transform:none;transition:none}
+  .js [data-stagger]>*{opacity:0;transform:translateY(18px);
+    transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
+  .js [data-stagger].in>*{opacity:1;transform:none}
+
+  /* hero entrance cascade — the h1 (LCP) is deliberately NOT a riser, so it paints instantly */
+  .js .h-rise{opacity:0;transform:translateY(14px);
+    transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:var(--d,0ms)}
+  .js .h-rise.in{opacity:1;transform:none}
+
+  /* scroll-spy active nav reuses the existing hover underline — no third visual language */
+  .navlinks a.active{color:var(--forest)}
+  .navlinks a.active::after{width:100%}
+
+  /* slim scroll-progress hairline, tucked under the sticky nav */
+  .scroll-progress{position:fixed;top:66px;left:0;height:2px;width:100%;
+    transform:scaleX(0);transform-origin:0 50%;background:var(--clay);
+    z-index:49;will-change:transform;pointer-events:none;transition:transform .08s linear}
+
+  @media(max-width:820px){
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:34px}
+    .cards,.metrics-grid,.skill-grid{grid-template-columns:1fr}
+    .metric{border-right:none;border-bottom:1px solid var(--line);padding:26px 0}
+    .metric:last-child{border-bottom:none}
+    .navlinks{display:none}
+    .navlinks.open{display:flex;position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 28px}
+    .navlinks.open a{padding:14px 0;border-bottom:1px solid var(--line)}
+    .navlinks.open a:last-child{border-bottom:none}
+    .menu-btn{display:flex}
+    section{padding:62px 0}
+    .hero{padding:64px 0 58px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important}
+    .js .reveal{opacity:1;transform:none;transition:none}
+    .js .reveal[data-stagger]{opacity:1;transform:none}
+    .js [data-stagger]>*{opacity:1!important;transform:none!important;transition:none!important;transition-delay:0ms!important}
+    .js .h-rise{opacity:1!important;transform:none!important;transition:none!important}
+    .btn:hover,.card:hover{transform:none}
+    .btn:active{transform:none}
+    .btn .arr,.btn:hover .arr{transform:none!important}
+    .direct a:hover .gl{transform:none!important}
+    .navlinks a::after,.direct a::after{transition:none}
+    .direct a:hover::after{transform:scaleX(1)}
+    .sec-rule{transform:scaleX(1)!important;transition:none}
+    .card.evidence::before{transition:none}
+    .scroll-progress{transition:none}
+  }
+  @media print{
+    nav,.menu-btn,.cta-row,.contours,.scroll-progress,#contact form{display:none!important}
+    .hero::before{display:none!important}
+    .hero{background:#fff!important}
+    body{font-size:12px;background:#fff}
+    .hero,section{padding:14px 0!important;page-break-inside:avoid}
+    .js .reveal{opacity:1!important;transform:none!important}
+    .card{break-inside:avoid}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Jaylon Garza",
+  "jobTitle": "Implementation Consultant",
+  "url": "https://jaylongarza.netlify.app/",
+  "image": "https://jaylongarza.netlify.app/og.png",
+  "description": "Implementation consultant specializing in data and pricing systems — SQL, automated pipelines, and analytics.",
+  "address": { "@type": "PostalAddress", "addressLocality": "Houston", "addressRegion": "TX", "addressCountry": "US" },
+  "worksFor": { "@type": "Organization", "name": "Conga" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Stephen F. Austin State University" },
+  "knowsAbout": ["SQL", "Pricing systems", "Data pipelines", "PROS", "Snowflake", "Salesforce", "Power BI", "Analytics", "Workflow automation"],
+  "sameAs": ["https://linkedin.com/in/jaylon-garza1/"]
+}
+</script>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap navrow">
+    <a href="#top" class="mono-mark">JAYLON GARZA</a>
+    <div class="navlinks" id="navlinks">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks">≡</button>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<section id="top" class="hero" aria-label="Introduction">
+  <svg class="contours" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 600" aria-hidden="true">
+    <g fill="none" stroke="#5A7355" stroke-width="1">
+      <path d="M-50 120 C 250 60, 520 200, 800 110 S 1300 40, 1300 40" opacity=".22"/>
+      <path d="M-50 175 C 260 120, 540 250, 820 165 S 1300 95, 1300 95" opacity=".2"/>
+      <path d="M-50 235 C 270 185, 560 305, 840 225 S 1300 155, 1300 155" opacity=".18"/>
+      <path d="M-50 300 C 280 255, 580 365, 860 290 S 1300 220, 1300 220" stroke="#835730" opacity=".2"/>
+      <path d="M-50 370 C 300 330, 600 430, 880 360 S 1300 295, 1300 295" opacity=".14"/>
+      <path d="M-50 445 C 320 410, 620 500, 900 435 S 1300 375, 1300 375" opacity=".12"/>
+      <path d="M-50 525 C 340 495, 640 575, 920 515 S 1300 460, 1300 460" opacity=".1"/>
+    </g>
+  </svg>
+  <div class="wrap hero-inner">
+    <p class="eyebrow h-rise">Implementation Consultant · Data &amp; Pricing Systems</p>
+    <h1>Jaylon Garza</h1>
+    <p class="lede h-rise">I turn messy pricing and data problems into systems that actually run — and bring the numbers to prove it.</p>
+    <p class="meta h-rise">Houston, TX&nbsp;&nbsp;·&nbsp;&nbsp;Conga (formerly PROS Professional Services)&nbsp;&nbsp;·&nbsp;&nbsp;B.S. Computer Science</p>
+    <div class="cta-row h-rise">
+      <a href="#work" class="btn btn-solid">View my work <span class="arr" aria-hidden="true">→</span></a>
+      <a href="Jaylon_Garza_Resume.pdf" class="btn btn-ghost" download><span aria-hidden="true">↓</span>&nbsp;Résumé (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<div class="metrics">
+  <div class="wrap">
+    <p class="eyebrow metrics-cap">Outcomes delivered · measured on real engagements</p>
+    <div class="metrics-grid reveal" data-stagger>
+      <div class="metric"><div class="num" data-count="2" data-suffix="+">2+</div><div class="lbl">Years delivering solutions</div></div>
+      <div class="metric"><div class="num" data-count="30" data-prefix="−" data-suffix="%">−30%</div><div class="lbl">Manual pricing work removed</div></div>
+      <div class="metric"><div class="num" data-count="100" data-suffix="K+">100K+</div><div class="lbl">Transactions tracked</div></div>
+      <div class="metric"><div class="num" data-count="90" data-suffix="%+">90%+</div><div class="lbl">Client adoption reached</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid reveal">
+      <div class="sec-head" style="margin:0">
+        <div class="sec-ix"><p class="eyebrow">About</p><span class="sec-rule" aria-hidden="true"></span></div>
+        <h2>The space between the business and the build</h2>
+      </div>
+      <div>
+        <p>I'm an implementation consultant at Conga (formerly PROS Professional Services), where I help enterprise teams across travel, manufacturing, and utilities get their pricing and data systems working the way they should. My background is in computer science, but the real work happens in the space between business stakeholders and the technical build — translating what a revenue team actually needs into SQL, automated pipelines, and dashboards they'll genuinely use.</p>
+        <p>Over the past two-plus years I've cut fare-adjustment turnaround from hours to minutes, removed roughly a third of the manual work across thousands of pricing packages, and built reporting that puts critical data in front of the people making decisions.</p>
+        <p>I care about solutions that stick: systems people adopt, numbers people trust, and processes that hold up long after I've moved on.</p>
+        <div class="about-aside" style="margin-top:28px">
+          <strong>Currently</strong>
+          Implementation Consultant, Conga<br>
+          Engagements with Air Canada, WillScot,<br>Werner Electric &amp; ABB — among others
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-ix"><p class="eyebrow">Selected Work</p><span class="sec-rule" aria-hidden="true"></span></div>
+      <h2>Projects, and the numbers behind them</h2>
+    </div>
+    <div class="cards reveal" data-stagger>
+      <div class="card evidence">
+        <span class="knum">01</span>
+        <h3>Smart Price Management rollout</h3>
+        <p class="ctx">Implemented Smart Price Management and the Master Price List for an enterprise revenue team, then built SQL Server triggers that automate hourly pricing updates and deliver them via SFTP.</p>
+        <p class="result"><b>Result</b>Fare-adjustment turnaround cut from hours to minutes.</p>
+        <div class="tags"><span class="tag">SQL Server</span><span class="tag">PROS</span><span class="tag">SFTP automation</span></div>
+      </div>
+      <div class="card evidence">
+        <span class="knum">02</span>
+        <h3>Pricing data pipeline optimization</h3>
+        <p class="ctx">Integrated Data Management, Lookups, and Price Methods across 5,000+ vacation packages, replacing slow, error-prone manual pricing with a consistent automated flow.</p>
+        <p class="result"><b>Result</b>30% less manual pricing work, with higher accuracy.</p>
+        <div class="tags"><span class="tag">Data pipelines</span><span class="tag">Snowflake</span><span class="tag">Salesforce</span></div>
+      </div>
+      <div class="card evidence">
+        <span class="knum">03</span>
+        <h3>Reporting &amp; insight charts</h3>
+        <p class="ctx">Developed Insight Charts and customized reporting structures in Platform Analytics, expanding stakeholder access to the pricing data that drives day-to-day decisions.</p>
+        <p class="result"><b>Result</b>Reporting prep time down 35%; teams reacting 20% faster.</p>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">Platform Analytics</span><span class="tag">Reporting</span></div>
+      </div>
+      <div class="card evidence">
+        <span class="knum">04</span>
+        <h3>RTPE pricing accuracy</h3>
+        <p class="ctx">Configured RTPE modules and pricing strategies across enterprise pricing operations, tightening margin control and closing gaps that were producing pricing errors.</p>
+        <p class="result"><b>Result</b>Pricing errors reduced 15%, with stronger margins.</p>
+        <div class="tags"><span class="tag">RTPE</span><span class="tag">Pricing strategy</span><span class="tag">Margin control</span></div>
+      </div>
+      <div class="card" style="grid-column:1/-1;justify-content:center;align-items:flex-start;background:transparent;border-style:dashed">
+        <h3 style="margin-bottom:12px">Want the full picture?</h3>
+        <p class="ctx" style="flex:none;max-width:60ch">The résumé has the complete history, and I'm always happy to walk through any of these in detail.</p>
+        <a href="Jaylon_Garza_Resume.pdf" class="btn btn-ghost" download style="padding:10px 18px;font-size:.88rem"><span aria-hidden="true">↓</span>&nbsp;Download résumé</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-ix"><p class="eyebrow">Experience</p><span class="sec-rule" aria-hidden="true"></span></div>
+      <h2>Where I've done the work</h2>
+    </div>
+    <div class="timeline reveal" data-stagger>
+      <div class="tl-item lead">
+        <div class="tl-top">
+          <span class="tl-role">Implementation Consultant</span>
+          <span class="tl-date">Jan 2024 — Present</span>
+        </div>
+        <p class="tl-co">Conga (formerly PROS Professional Services) — Houston, TX</p>
+        <p class="tl-desc">Pricing automation, SQL Server triggers, Snowflake–Salesforce–PROS integrations, dashboards, and stakeholder training across enterprise pricing operations.</p>
+        <div class="tl-clients">
+          <span>Air Canada — Business Analyst</span>
+          <span>WillScot — Business Analyst</span>
+          <span>Werner Electric — Operations</span>
+          <span>ABB — Operations</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-top">
+          <span class="tl-role">Expeditor</span>
+          <span class="tl-date">Jun 2023 — Dec 2023</span>
+        </div>
+        <p class="tl-co">Marek Brothers — Houston, TX</p>
+        <p class="tl-desc">Project metrics and reporting, schedule tracking, and cross-team coordination — cutting timeline gaps by 20% while holding 100% safety compliance.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-top">
+          <span class="tl-role">B.S. Computer Science</span>
+          <span class="tl-date">2017 — 2022</span>
+        </div>
+        <p class="tl-co">Stephen F. Austin State University — Nacogdoches, TX</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-top">
+          <span class="tl-role">Associate Consultant Intern</span>
+          <span class="tl-date">Aug 2017 — Aug 2018</span>
+        </div>
+        <p class="tl-co">FenwayGroup — Nacogdoches, TX</p>
+        <p class="tl-desc">On-campus internship during my degree — early hands-on experience supporting data and reporting work with SQL and PostgreSQL.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-top">
+          <span class="tl-role">IT Support Analyst Intern</span>
+          <span class="tl-date">Aug 2016 — Aug 2017</span>
+        </div>
+        <p class="tl-co">Accenture — Houston, TX</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-ix"><p class="eyebrow">Skills</p><span class="sec-rule" aria-hidden="true"></span></div>
+      <h2>The toolkit</h2>
+    </div>
+    <div class="skill-grid reveal" data-stagger>
+      <div class="skill-block">
+        <strong>Languages</strong>
+        <div class="pills"><span>SQL</span><span>Java</span><span>Python</span><span>XML</span><span>YML</span></div>
+      </div>
+      <div class="skill-block">
+        <strong>Data &amp; Analytics Platforms</strong>
+        <div class="pills"><span>PROS</span><span>Snowflake</span><span>Salesforce</span><span>Power BI</span><span>Power Apps</span><span>Power Automate</span></div>
+      </div>
+      <div class="skill-block">
+        <strong>Databases</strong>
+        <div class="pills"><span>PostgreSQL</span><span>MySQL</span><span>SQL Server</span></div>
+      </div>
+      <div class="skill-block">
+        <strong>Tools &amp; Workflow</strong>
+        <div class="pills"><span>Git</span><span>JIRA</span><span>Bitbucket</span><span>SOAP API</span><span>WinSCP</span><span>MobaXterm</span><span>Bruno</span><span>Workday</span><span>Figma</span><span>Slack</span></div>
+      </div>
+      <div class="skill-block" style="grid-column:1/-1">
+        <strong>Core Strengths</strong>
+        <div class="pills"><span>Requirements analysis</span><span>Stakeholder engagement</span><span>Workflow automation</span><span>Dashboard development</span><span>Data pipeline design</span><span>Cross-functional collaboration</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:42px">
+      <div class="sec-ix"><p class="eyebrow">Contact</p><span class="sec-rule" aria-hidden="true"></span></div>
+      <h2>Let's talk</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-intro">
+        <p>Have a pricing or data problem that needs untangling, or a role you think I'd fit? Send a note — I read every message and reply personally.</p>
+        <div class="direct">
+          <a href="mailto:matthew12990@gmail.com"><span class="gl" aria-hidden="true">✉</span>matthew12990@gmail.com</a>
+          <a href="https://linkedin.com/in/jaylon-garza1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><span class="gl" aria-hidden="true">in</span>linkedin.com/in/jaylon-garza1</a>
+        </div>
+      </div>
+      <div>
+        <form id="contactForm" action="https://formspree.io/f/xrevrwka" method="POST">
+          <input type="hidden" name="_subject" value="New message from your portfolio site" />
+          <div class="hp" aria-hidden="true"><label for="company_hp">Leave blank</label><input id="company_hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required />
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required />
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+          <button type="submit" class="btn btn-solid" style="width:100%;justify-content:center">Send message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="mono-mark">JAYLON GARZA</a>
+    <p>Implementation Consultant · Houston, TX · Built &amp; designed by Jaylon</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});},2500);
+
+  /* hero entrance cascade — staggered by source order; the h1 is not a riser, so the name paints instantly */
+  (function(){
+    var risers=document.querySelectorAll('.hero .h-rise');
+    risers.forEach(function(el,i){el.style.setProperty('--d',(i*80)+'ms');});
+    requestAnimationFrame(function(){
+      risers.forEach(function(el){el.classList.add('in');});
+    });
+  })();
+
+  var menuBtn=document.getElementById('menuBtn'),navlinks=document.getElementById('navlinks');
+  menuBtn.addEventListener('click',function(){
+    var open=navlinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  navlinks.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
+    navlinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+  });});
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  /* grouped stagger: pre-assign per-child delays inside each stagger grid (capped at 420ms) */
+  document.querySelectorAll('[data-stagger]').forEach(function(grid){
+    var kids=grid.children;
+    for(var i=0;i<kids.length;i++){kids[i].style.setProperty('--d',Math.min(i*70,420)+'ms');}
+  });
+
+  var reduceMo=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* metrics count-up — fires once when the stat bar enters view; skipped under reduced motion */
+  var metricsEl=document.querySelector('.metrics');
+  function runCount(){
+    document.querySelectorAll('.metric .num[data-count]').forEach(function(el){
+      var target=+el.getAttribute('data-count'),
+          pre=el.getAttribute('data-prefix')||'',
+          suf=el.getAttribute('data-suffix')||'',
+          dur=1000,start=null;
+      function frame(now){
+        if(start===null)start=now;
+        var t=Math.min((now-start)/dur,1),eased=1-Math.pow(1-t,3);
+        el.textContent=pre+Math.round(eased*target)+suf;
+        if(t<1)requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+  if(metricsEl&&!reduceMo){
+    var mio=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){runCount();mio.unobserve(e.target);}});
+    },{threshold:.4});
+    mio.observe(metricsEl);
+  }
+
+  /* scroll-spy: mark the nav link of whichever section crosses the viewport's middle band */
+  var spyLinks={};
+  document.querySelectorAll('.navlinks a').forEach(function(a){
+    var id=a.getAttribute('href');
+    if(id&&id.charAt(0)==='#')spyLinks[id.slice(1)]=a;
+  });
+  var spyTargets=['work','about','experience','skills','contact']
+    .map(function(id){return document.getElementById(id);}).filter(Boolean);
+  if(spyTargets.length){
+    var spy=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          var link=spyLinks[e.target.id];if(!link)return;
+          Object.keys(spyLinks).forEach(function(k){
+            spyLinks[k].classList.remove('active');spyLinks[k].removeAttribute('aria-current');
+          });
+          link.classList.add('active');link.setAttribute('aria-current','true');
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px',threshold:0});
+    spyTargets.forEach(function(s){spy.observe(s);});
+  }
+
+  /* scroll-progress hairline — rAF-throttled, passive listeners, one transform write per frame */
+  var spEl=document.querySelector('.scroll-progress'),spTick=false,spMax=0;
+  function spMeasure(){spMax=document.documentElement.scrollHeight-window.innerHeight;}
+  function spUpdate(){
+    var p=spMax>0?Math.min(Math.max(window.scrollY/spMax,0),1):0;
+    spEl.style.transform='scaleX('+p+')';spTick=false;
+  }
+  if(spEl){
+    spMeasure();spUpdate();
+    window.addEventListener('scroll',function(){if(!spTick){spTick=true;requestAnimationFrame(spUpdate);}},{passive:true});
+    window.addEventListener('resize',function(){spMeasure();spUpdate();},{passive:true});
+  }
+
+  var form=document.getElementById('contactForm'),statusEl=document.getElementById('formStatus');
+  var submitBtn=form.querySelector('button[type=submit]'),btnLabel=submitBtn.textContent;
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(form.action.indexOf('YOUR_FORM_ID')>-1){
+      statusEl.className='form-status err';
+      statusEl.textContent='Form not connected yet — add your Formspree ID to enable sending.';
+      return;
+    }
+    submitBtn.disabled=true;submitBtn.textContent='Sending…';
+    statusEl.className='form-status';statusEl.textContent='';
+    fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+      .then(function(r){
+        if(r.ok){form.reset();statusEl.className='form-status ok';statusEl.textContent='Thanks — your message is on its way. I\'ll be in touch soon.';}
+        else{statusEl.className='form-status err';statusEl.textContent='Something went wrong. Please email me directly instead.';}
+      })
+      .catch(function(){statusEl.className='form-status err';statusEl.textContent='Something went wrong. Please email me directly instead.';})
+      .finally(function(){submitBtn.disabled=false;submitBtn.textContent=btnLabel;});
+  });
+</script>
+</body>
+</html>
