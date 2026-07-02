@@ -298,6 +298,63 @@
     .js .reveal{opacity:1!important;transform:none!important}
     .card{break-inside:avoid}
   }
+
+  /* ————————————————————————————————————————————
+     Click micro-interactions — lively tap feedback
+     ———————————————————————————————————————————— */
+  /* contour ripple ring — echoes the topographic motif */
+  .ripple-ring{position:fixed;z-index:60;border-radius:50%;pointer-events:none;
+    border:1.5px solid var(--moss);opacity:.5;
+    transform:translate(-50%,-50%) scale(.15);
+    animation:ring-out .6s var(--ease) forwards}
+  .ripple-ring.clay{border-color:var(--clay)}
+  @keyframes ring-out{
+    0%{transform:translate(-50%,-50%) scale(.15);opacity:.5}
+    100%{transform:translate(-50%,-50%) scale(1);opacity:0}
+  }
+  /* celebratory particle burst — logo / name easter egg */
+  .burst{position:fixed;z-index:70;pointer-events:none;border-radius:50%;
+    transform:translate(-50%,-50%);animation:burst-fly .72s var(--ease) forwards}
+  @keyframes burst-fly{
+    0%{opacity:1;transform:translate(-50%,-50%) translate(0,0) scale(1)}
+    100%{opacity:0;transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(.35)}
+  }
+  /* card glow pulse on click — no transform, so it plays nice with the hover lift */
+  @keyframes card-glow{
+    0%{box-shadow:0 0 0 0 rgba(90,115,85,0)}
+    30%{box-shadow:0 12px 34px -10px rgba(90,115,85,.55)}
+    100%{box-shadow:0 0 0 0 rgba(90,115,85,0)}
+  }
+  .card.glow{animation:card-glow .55s var(--ease)}
+  /* metric numbers pop when the stat bar is clicked (replays the count) */
+  .metric{cursor:pointer}
+  .metric .num{display:inline-block;transform-origin:0 50%}
+  @keyframes num-pop{0%{transform:scale(1)}42%{transform:scale(1.16)}100%{transform:scale(1)}}
+  .metric .num.pop{animation:num-pop .5s var(--ease)}
+  /* skill pills — tappable: pop + light up */
+  .skill-block .pills span{cursor:pointer;
+    transition:transform .15s var(--ease),background .25s,color .25s,border-color .25s}
+  .skill-block .pills span.lit{background:var(--forest);color:var(--bg);border-color:var(--forest)}
+  @keyframes pill-pop{0%{transform:scale(1)}45%{transform:scale(1.13)}100%{transform:scale(1)}}
+  .skill-block .pills span.pop{animation:pill-pop .38s var(--ease)}
+  /* work tags — pop on tap */
+  .tag{cursor:pointer}
+  .tag.pop{animation:pill-pop .38s var(--ease)}
+
+  /* BarberPro feature card */
+  .card.feature .feature-row{display:flex;gap:40px;align-items:stretch}
+  .card.feature .feature-main{flex:1.7;min-width:0}
+  .card.feature .feature-side{flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center;
+    border-left:1px solid var(--line);padding-left:34px}
+  .card.feature .fstat{display:flex;flex-direction:column;gap:3px}
+  .card.feature .fnum{font-family:var(--mono);font-size:2rem;font-weight:500;color:var(--forest);line-height:1;
+    font-variant-numeric:tabular-nums lining-nums}
+  .card.feature .flbl{font-size:.82rem;color:var(--muted)}
+  @media(max-width:820px){
+    .card.feature .feature-row{flex-direction:column;gap:24px}
+    .card.feature .feature-side{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:22px;
+      flex-direction:row;flex-wrap:wrap;gap:22px 34px}
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -308,10 +365,11 @@
   "url": "https://jaylongarza.netlify.app/",
   "image": "https://jaylongarza.netlify.app/og.png",
   "description": "Implementation consultant specializing in data and pricing systems — SQL, automated pipelines, and analytics.",
-  "address": { "@type": "PostalAddress", "addressLocality": "Houston", "addressRegion": "TX", "addressCountry": "US" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Porter", "addressRegion": "TX", "addressCountry": "US" },
+  "telephone": "+1-832-714-6290",
   "worksFor": { "@type": "Organization", "name": "Conga" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "Stephen F. Austin State University" },
-  "knowsAbout": ["SQL", "Pricing systems", "Data pipelines", "PROS", "Snowflake", "Salesforce", "Power BI", "Analytics", "Workflow automation"],
+  "knowsAbout": ["SQL", "Pricing systems", "Data pipelines", "PROS", "Snowflake", "Salesforce", "Power BI", "Analytics", "Workflow automation", "Flutter", "Firebase", "TypeScript"],
   "sameAs": ["https://linkedin.com/in/jaylon-garza1/"]
 }
 </script>
@@ -352,7 +410,7 @@
     <p class="eyebrow h-rise">Implementation Consultant · Data &amp; Pricing Systems</p>
     <h1>Jaylon Garza</h1>
     <p class="lede h-rise">I turn messy pricing and data problems into systems that actually run — and bring the numbers to prove it.</p>
-    <p class="meta h-rise">Houston, TX&nbsp;&nbsp;·&nbsp;&nbsp;Conga (formerly PROS Professional Services)&nbsp;&nbsp;·&nbsp;&nbsp;B.S. Computer Science</p>
+    <p class="meta h-rise">Porter, TX&nbsp;&nbsp;·&nbsp;&nbsp;Conga (formerly PROS Professional Services)&nbsp;&nbsp;·&nbsp;&nbsp;B.S. Computer Science</p>
     <div class="cta-row h-rise">
       <a href="#work" class="btn btn-solid">View my work <span class="arr" aria-hidden="true">→</span></a>
       <a href="Jaylon_Garza_Resume.pdf" class="btn btn-ghost" download><span aria-hidden="true">↓</span>&nbsp;Résumé (PDF)</a>
@@ -364,7 +422,7 @@
   <div class="wrap">
     <p class="eyebrow metrics-cap">Outcomes delivered · measured on real engagements</p>
     <div class="metrics-grid reveal" data-stagger>
-      <div class="metric"><div class="num" data-count="2" data-suffix="+">2+</div><div class="lbl">Years delivering solutions</div></div>
+      <div class="metric"><div class="num" data-count="3" data-suffix="+">3+</div><div class="lbl">Years delivering solutions</div></div>
       <div class="metric"><div class="num" data-count="30" data-prefix="−" data-suffix="%">−30%</div><div class="lbl">Manual pricing work removed</div></div>
       <div class="metric"><div class="num" data-count="100" data-suffix="K+">100K+</div><div class="lbl">Transactions tracked</div></div>
       <div class="metric"><div class="num" data-count="90" data-suffix="%+">90%+</div><div class="lbl">Client adoption reached</div></div>
@@ -381,7 +439,7 @@
       </div>
       <div>
         <p>I'm an implementation consultant at Conga (formerly PROS Professional Services), where I help enterprise teams across travel, manufacturing, and utilities get their pricing and data systems working the way they should. My background is in computer science, but the real work happens in the space between business stakeholders and the technical build — translating what a revenue team actually needs into SQL, automated pipelines, and dashboards they'll genuinely use.</p>
-        <p>Over the past two-plus years I've cut fare-adjustment turnaround from hours to minutes, removed roughly a third of the manual work across thousands of pricing packages, and built reporting that puts critical data in front of the people making decisions.</p>
+        <p>Over the past three-plus years I've cut fare-adjustment turnaround from hours to minutes, removed roughly a third of the manual work across thousands of pricing packages, and built reporting that puts critical data in front of the people making decisions. Lately I've been building on my own time too — most recently BarberPro, a six-app barbershop platform on Flutter and Firebase.</p>
         <p>I care about solutions that stick: systems people adopt, numbers people trust, and processes that hold up long after I've moved on.</p>
         <div class="about-aside" style="margin-top:28px">
           <strong>Currently</strong>
@@ -427,6 +485,21 @@
         <p class="ctx">Configured RTPE modules and pricing strategies across enterprise pricing operations, tightening margin control and closing gaps that were producing pricing errors.</p>
         <p class="result"><b>Result</b>Pricing errors reduced 15%, with stronger margins.</p>
         <div class="tags"><span class="tag">RTPE</span><span class="tag">Pricing strategy</span><span class="tag">Margin control</span></div>
+      </div>
+      <div class="card evidence feature" style="grid-column:1/-1">
+        <div class="feature-row">
+          <div class="feature-main">
+            <span class="knum">05 · Personal project</span>
+            <h3>BarberPro — Barbershop Operating System</h3>
+            <p class="ctx">A six-app platform — customer booking, barber, owner dashboard, admin, a live TV queue board, and a walk-in kiosk — built in Flutter/Dart on a single Firebase backend, with real-time sync across every surface. A TypeScript Cloud Functions layer is the sole writer of business data, using Firestore transactions to make double-booking structurally impossible.</p>
+            <div class="tags"><span class="tag">Flutter · Dart</span><span class="tag">Firebase</span><span class="tag">TypeScript</span><span class="tag">GitHub Actions CI</span></div>
+          </div>
+          <div class="feature-side">
+            <div class="fstat"><span class="fnum">6</span><span class="flbl">apps, one backend</span></div>
+            <div class="fstat"><span class="fnum">216</span><span class="flbl">backend tests</span></div>
+            <div class="fstat"><span class="fnum">0</span><span class="flbl">double-bookings possible</span></div>
+          </div>
+        </div>
       </div>
       <div class="card" style="grid-column:1/-1;justify-content:center;align-items:flex-start;background:transparent;border-style:dashed">
         <h3 style="margin-bottom:12px">Want the full picture?</h3>
@@ -475,11 +548,11 @@
       </div>
       <div class="tl-item">
         <div class="tl-top">
-          <span class="tl-role">Associate Consultant Intern</span>
+          <span class="tl-role">Intern Consultant Associate</span>
           <span class="tl-date">Aug 2017 — Aug 2018</span>
         </div>
         <p class="tl-co">FenwayGroup — Nacogdoches, TX</p>
-        <p class="tl-desc">On-campus internship during my degree — early hands-on experience supporting data and reporting work with SQL and PostgreSQL.</p>
+        <p class="tl-desc">On-campus internship during my degree — refined SQL and PostgreSQL queries across high-volume financial data, and contributed to a Java/PostgreSQL blockchain application, improving processing speed and user-satisfaction scores.</p>
       </div>
       <div class="tl-item">
         <div class="tl-top">
@@ -501,19 +574,23 @@
     <div class="skill-grid reveal" data-stagger>
       <div class="skill-block">
         <strong>Languages</strong>
-        <div class="pills"><span>SQL</span><span>Java</span><span>Python</span><span>XML</span><span>YML</span></div>
+        <div class="pills"><span>SQL</span><span>Dart</span><span>TypeScript</span><span>Java</span><span>Python</span><span>XML</span><span>YAML</span></div>
       </div>
       <div class="skill-block">
-        <strong>Data &amp; Analytics Platforms</strong>
-        <div class="pills"><span>PROS</span><span>Snowflake</span><span>Salesforce</span><span>Power BI</span><span>Power Apps</span><span>Power Automate</span></div>
+        <strong>Databases &amp; Data Platforms</strong>
+        <div class="pills"><span>SQL Server</span><span>MySQL</span><span>PostgreSQL</span><span>Snowflake</span></div>
       </div>
       <div class="skill-block">
-        <strong>Databases</strong>
-        <div class="pills"><span>PostgreSQL</span><span>MySQL</span><span>SQL Server</span></div>
+        <strong>Business Platforms</strong>
+        <div class="pills"><span>PROS</span><span>Salesforce</span><span>Workday</span><span>JD Edwards</span></div>
       </div>
       <div class="skill-block">
         <strong>Tools &amp; Workflow</strong>
-        <div class="pills"><span>Git</span><span>JIRA</span><span>Bitbucket</span><span>SOAP API</span><span>WinSCP</span><span>MobaXterm</span><span>Bruno</span><span>Workday</span><span>Figma</span><span>Slack</span></div>
+        <div class="pills"><span>Flutter</span><span>Firebase</span><span>GitHub Actions</span><span>Power BI</span><span>Power Apps</span><span>Power Automate</span><span>JIRA</span><span>Bitbucket</span><span>Git</span><span>SOAP API</span><span>Bruno</span><span>WinSCP</span><span>Figma</span></div>
+      </div>
+      <div class="skill-block" style="grid-column:1/-1">
+        <strong>AI-Assisted Development</strong>
+        <div class="pills"><span>Copilot Studio</span><span>Claude</span><span>ChatGPT</span></div>
       </div>
       <div class="skill-block" style="grid-column:1/-1">
         <strong>Core Strengths</strong>
@@ -534,6 +611,7 @@
         <p>Have a pricing or data problem that needs untangling, or a role you think I'd fit? Send a note — I read every message and reply personally.</p>
         <div class="direct">
           <a href="mailto:matthew12990@gmail.com"><span class="gl" aria-hidden="true">✉</span>matthew12990@gmail.com</a>
+          <a href="tel:+18327146290"><span class="gl" aria-hidden="true">☎</span>(832) 714-6290</a>
           <a href="https://linkedin.com/in/jaylon-garza1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><span class="gl" aria-hidden="true">in</span>linkedin.com/in/jaylon-garza1</a>
         </div>
       </div>
@@ -559,7 +637,7 @@
 <footer>
   <div class="wrap">
     <a href="#top" class="mono-mark">JAYLON GARZA</a>
-    <p>Implementation Consultant · Houston, TX · Built &amp; designed by Jaylon</p>
+    <p>Implementation Consultant · Porter, TX · Built &amp; designed by Jaylon</p>
   </div>
 </footer>
 
@@ -677,6 +755,95 @@
       .catch(function(){statusEl.className='form-status err';statusEl.textContent='Something went wrong. Please email me directly instead.';})
       .finally(function(){submitBtn.disabled=false;submitBtn.textContent=btnLabel;});
   });
+
+  /* ————————————————————————————————————————————
+     Lively click micro-interactions
+     ———————————————————————————————————————————— */
+  (function(){
+    /* 1 — contour ripple ring on any tap of an interactive element */
+    var ripSel='.btn,.card,.tag,.skill-block .pills span,.navlinks a,.direct a,.tl-clients span,.metric';
+    document.addEventListener('pointerdown',function(e){
+      if(reduceMo)return;
+      var t=e.target.closest(ripSel);
+      if(!t)return;
+      var rect=t.getBoundingClientRect();
+      var size=Math.max(56,Math.min(Math.max(rect.width,rect.height),210));
+      var clay=t.classList.contains('tag')||!!t.closest('.direct');
+      var r=document.createElement('span');
+      r.className='ripple-ring'+(clay?' clay':'');
+      r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';
+      r.style.width=r.style.height=size+'px';
+      document.body.appendChild(r);
+      r.addEventListener('animationend',function(){r.remove();});
+    },{passive:true});
+
+    /* 2 — work cards glow-pulse on click */
+    document.querySelectorAll('#work .card').forEach(function(c){
+      c.addEventListener('click',function(){
+        if(reduceMo)return;
+        c.classList.remove('glow');void c.offsetWidth;c.classList.add('glow');
+      });
+    });
+
+    /* 3 — metric bar: click to replay the count-up, numbers pop */
+    var metricsBar=document.querySelector('.metrics');
+    if(metricsBar){
+      metricsBar.addEventListener('click',function(){
+        runCount();
+        if(reduceMo)return;
+        document.querySelectorAll('.metric .num').forEach(function(n){
+          n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');
+        });
+      });
+    }
+
+    /* 4 — skill pills: tap to light up + pop; work tags pop */
+    document.querySelectorAll('.skill-block .pills span').forEach(function(p){
+      p.addEventListener('click',function(){
+        p.classList.toggle('lit');
+        if(reduceMo)return;
+        p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');
+      });
+    });
+    document.querySelectorAll('.tag').forEach(function(p){
+      p.addEventListener('click',function(){
+        if(reduceMo)return;
+        p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');
+      });
+    });
+
+    /* 5 — logo & hero name: celebratory particle burst */
+    var burstColors=['#1E3A2C','#2C4F3B','#5A7355','#835730'];
+    function burst(x,y){
+      if(reduceMo)return;
+      var n=14;
+      for(var i=0;i<n;i++){
+        var p=document.createElement('span');
+        p.className='burst';
+        p.style.background=burstColors[i%burstColors.length];
+        p.style.left=x+'px';p.style.top=y+'px';
+        var ang=(Math.PI*2*i/n)+(Math.random()*0.5-0.25);
+        var dist=42+Math.random()*52;
+        var dx=Math.cos(ang)*dist, dy=Math.sin(ang)*dist-26;
+        var sz=6+Math.random()*6;
+        p.style.setProperty('--dx',dx.toFixed(1)+'px');
+        p.style.setProperty('--dy',dy.toFixed(1)+'px');
+        p.style.width=p.style.height=sz.toFixed(1)+'px';
+        if(i%3===0)p.style.borderRadius='2px';
+        document.body.appendChild(p);
+        p.addEventListener('animationend',function(){this.remove();});
+      }
+    }
+    document.querySelectorAll('.mono-mark').forEach(function(m){
+      m.addEventListener('click',function(e){burst(e.clientX,e.clientY);});
+    });
+    var heroName=document.querySelector('.hero h1');
+    if(heroName){
+      heroName.style.cursor='pointer';
+      heroName.setAttribute('title','\u2728');
+      heroName.addEventListener('click',function(e){burst(e.clientX,e.clientY);});
+    }
+  })();
 </script>
 </body>
 </html>
